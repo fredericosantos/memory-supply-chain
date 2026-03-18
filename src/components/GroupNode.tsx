@@ -8,20 +8,26 @@ export const GroupNode = memo(function GroupNode({
 }: {
   data: GroupNodeData;
 }) {
-  const { expandedGroupIds, toggleGroup } = useAppStore();
-  const isExpanded = expandedGroupIds.has(data.tier.id);
+  const toggleGroup = useAppStore((s) => s.toggleGroup);
+  const isExpanded = data.isExpanded;
 
   return (
     <div
       className={`group-node ${isExpanded ? "expanded" : "collapsed"}`}
-      style={{ borderColor: data.tierColor }}
-      onClick={(e) => {
-        e.stopPropagation();
-        toggleGroup(data.tier.id);
+      style={{
+        borderColor: data.tierColor,
+        width: "100%",
+        height: "100%",
       }}
     >
       <Handle type="target" position={Position.Top} />
-      <div className="group-header">
+      <div
+        className="group-header"
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleGroup(data.tier.id);
+        }}
+      >
         <span className="group-expand-icon">{isExpanded ? "\u25BC" : "\u25B6"}</span>
         <span className="group-label">{data.label}</span>
         {!isExpanded && (
